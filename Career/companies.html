@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerLink | Companies</title>
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f3f5f8;
+            color: #202b3c;
+        }
+
+        .box0 {
+            width: 100%;
+            min-height: 100vh;
+            background-color: white;
+            margin: auto;
+        }
+
+        .box1 {
+            width: 100%;
+            min-height: 35px;
+            background-color: #102844;
+            color: white;
+            float: left;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box1 table {
+            width: 90%;
+        }
+
+        .box1 td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        .box2 {
+            width: 100%;
+            min-height: 70px;
+            background-color: white;
+            color: #17365d;
+            float: left;
+            border-bottom: 1px solid #dbe2ea;
+        }
+
+        .box2 table {
+            width: 95%;
+            margin: auto;
+        }
+
+        .box2 td {
+            padding: 15px 8px;
+            text-align: center;
+        }
+
+        .box2 a,
+        .box1 a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+       }
+
+     /* Navigation hover movement */
+     .box1 a,
+     .box2 a {
+    display: inline-block;
+    transition: 0.3s ease;
+      }
+
+     .box1 a:hover,
+     .box2 a:hover {
+    transform: translateY(-4px);
+      }
+
+        .box2 a {
+            color: #17365d;
+            font-weight: bold;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #17365d;
+        }
+
+        .box3 {
+            width: 100%;
+            min-height: 500px;
+            background-color: #f3f5f8;
+            float: left;
+            padding: 25px;
+        }
+
+        .box31,
+        .box32,
+        .box33 {
+            width: 31.5%;
+            min-height: 300px;
+            float: left;
+            margin: 0 0.9%;
+            background-color: white;
+            border: 1px solid #e0e6ee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .box311,
+        .box321,
+        .box331 {
+            width: 100%;
+            min-height: 80px;
+            padding: 18px;
+            background-color: #e5effb;
+            color: #17365d;
+        }
+
+        .box312,
+        .box322,
+        .box332 {
+            padding: 18px;
+            background-color: white;
+            min-height: 200px;
+        }
+
+        .box4 {
+            width: 100%;
+            min-height: 80px;
+            background-color: #102844;
+            color: white;
+            float: left;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #1d67b1;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        .button-light {
+            display: inline-block;
+            background-color: white;
+            color: #17365d;
+            border: 1px solid #17365d;
+            padding: 9px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #e5effb;
+            color: #1d67b1;
+            padding: 4px 9px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .form-row {
+            margin-bottom: 14px;
+        }
+
+        .form-row label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-row input,
+        .form-row select,
+        .form-row textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+        }
+
+        .content-box {
+            width: 100%;
+            background-color: white;
+            border: 1px solid #e0e6ee;
+            border-radius: 8px;
+            padding: 22px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        /* COMPANY IMAGE SPACES */
+
+        .company-image {
+            width: 100%;
+            height: 160px;
+            background-color: #e5effb;
+            overflow: hidden;
+        }
+
+        .company-image img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        @media screen and (max-width: 750px) {
+            .box31,
+            .box32,
+            .box33 {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .box3 {
+                padding: 15px;
+            }
+
+            .box2 td {
+                padding: 8px 4px;
+            }
+
+            .box1 table,
+            .box2 table {
+                width: 100%;
+            }
+        }
+
+    
+/* Mobile-friendly layout adjustments */
+@media screen and (max-width: 768px) {
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    img, video, iframe {
+        max-width: 100%;
+    }
+
+    .box0, .box1, .box2, .box3, .box4 {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .box1, .box2 {
+        float: none;
+        height: auto;
+        min-height: 0;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .box1 table, .box2 table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: auto;
+    }
+
+    .box1 table, .box2 table,
+    .box1 tbody, .box2 tbody,
+    .box1 tr, .box2 tr {
+        display: block;
+        width: 100%;
+    }
+
+    .box1 tr, .box2 tr {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .box1 td, .box2 td {
+        display: inline-block;
+        padding: 8px 6px;
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .box2 td {
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+
+    .box3 {
+        float: none;
+        min-height: 0;
+        padding: 15px;
+        overflow: hidden;
+    }
+
+    .box31, .box32, .box33 {
+        float: none;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        margin: 12px 0;
+    }
+
+    .box311, .box321, .box331,
+    .box312, .box322, .box332,
+    .content-box {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .content-box {
+        padding: 16px;
+    }
+
+    .box4 {
+        float: none;
+        padding: 18px 12px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    input, select, textarea, button {
+        max-width: 100%;
+    }
+
+    .form-row input, .form-row select, .form-row textarea {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .button, .button-light {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .top-nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .top-nav-links {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .nav-dropdown-menu {
+        max-width: calc(100vw - 30px);
+    }
+
+    .carousel, .slides, .slide {
+        max-width: 100%;
+    }
+
+    .slides, .slide {
+        min-height: 360px;
+    }
+
+    .slide {
+        padding: 35px 18px;
+        background-position: center;
+    }
+
+    .slide-content {
+        max-width: 100%;
+    }
+
+    .arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    table {
+        max-width: 100%;
+    }
+
+    .table, table.table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    body {
+        font-size: 14px;
+    }
+
+    .box3 {
+        padding: 10px;
+    }
+
+    .content-box, .box312, .box322, .box332 {
+        padding: 13px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .slides, .slide {
+        min-height: 320px;
+    }
+
+    .slide {
+        padding: 28px 14px;
+    }
+
+    h1 {
+        font-size: clamp(25px, 8vw, 36px);
+    }
+
+    h2 {
+        font-size: clamp(21px, 6vw, 28px);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box0">
+
+    <div class="box1">
+        <table>
+            <tr>
+                <td><a href="jobs.html">Job Seekers</a></td>
+                <td><a href="internships.html">Students</a></td>
+                <td><a href="companies.html">Employers</a></td>
+                <td><a href="dashboard.html">Dashboard</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="box2">
+        <table>
+            <tr>
+                <td><a class="brand" href="index.html">CareerLink</a></td>
+                <td><a href="index.html">Home</a></td>
+                <td><a href="jobs.html">Jobs</a></td>
+                <td><a href="internships.html">Internships</a></td>
+                <td><a href="companies.html">Companies</a></td>
+                <td><a href="pricing.html">Plans</a></td>
+                <td><a href="auth.html">Sign in</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="box3">
+
+        <div class="content-box">
+            <h1>Explore companies</h1>
+            <p>Get to know organisations and discover teams where you can learn, contribute, and grow.</p>
+        </div>
+
+        <!-- COMPANY 1 -->
+
+        <div class="box31">
+
+            <div class="company-image">
+                <img src="images/brighttech.png" alt="BrightTech Solutions">
+            </div>
+
+            <div class="box311">
+                <h2>BrightTech Solutions</h2>
+            </div>
+
+            <div class="box312">
+                <p>Technology company building web platforms and digital tools.</p>
+                <p><strong>Areas:</strong> Software, IT, data</p>
+                <a class="button" href="jobs.html">View Openings</a>
+            </div>
+
+        </div>
+
+        <!-- COMPANY 2 -->
+
+        <div class="box32">
+
+            <div class="company-image">
+                <img src="images/pixel works 2.png" alt="PixelWorks Studio">
+            </div>
+
+            <div class="box321">
+                <h2>PixelWorks Studio</h2>
+            </div>
+
+            <div class="box322">
+                <p>Creative studio focused on thoughtful design and useful digital experiences.</p>
+                <p><strong>Areas:</strong> UI/UX, design, product</p>
+                <a class="button" href="jobs.html">View Openings</a>
+            </div>
+
+        </div>
+
+        <!-- COMPANY 3 -->
+
+        <div class="box33">
+
+            <div class="company-image">
+                <img src="images/growth point 2.png" alt="GrowthPoint">
+            </div>
+
+            <div class="box331">
+                <h2>GrowthPoint</h2>
+            </div>
+
+            <div class="box332">
+                <p>Business services team helping organisations improve operations.</p>
+                <p><strong>Areas:</strong> Marketing, business, operations</p>
+                <a class="button" href="jobs.html">View Openings</a>
+            </div>
+
+        </div>
+
+        <!-- COMPANY 4 -->
+
+        <div class="box31">
+
+            <div class="company-image">
+                <img src="images/netcore 2.png" alt="NetCore Services">
+            </div>
+
+            <div class="box311">
+                <h2>NetCore Services</h2>
+            </div>
+
+            <div class="box312">
+                <p>IT services company providing networking and technical support solutions.</p>
+                <p><strong>Areas:</strong> Networking, cybersecurity, IT support</p>
+                <a class="button" href="jobs.html">View Openings</a>
+            </div>
+
+        </div>
+
+        <!-- COMPANY 5 -->
+
+        <div class="box32">
+
+            <div class="company-image">
+                <img src="images/creative hub 2.png" alt="Creative Hub">
+            </div>
+
+            <div class="box321">
+                <h2>Creative Hub</h2>
+            </div>
+
+            <div class="box322">
+                <p>Creative organisation producing visual content and digital media.</p>
+                <p><strong>Areas:</strong> Graphic design, photography, media</p>
+                <a class="button" href="jobs.html">View Openings</a>
+            </div>
+
+        </div>
+
+        <!-- COMPANY 6 -->
+
+        <div class="box33">
+
+            <div class="company-image">
+                <img src="images/clouddesk 3.png" alt="CloudDesk">
+            </div>
+
+            <div class="box331">
+                <h2>CloudDesk</h2>
+            </div>
+
+            <div class="box332">
+                <p>Digital support company helping businesses serve customers online.</p>
+                <p><strong>Areas:</strong> Customer service, cloud services, administration</p>
+                <a class="button" href="jobs.html">View Openings</a>
+            </div>
+
+        </div>
+
+        <!-- COMPANY 7 -->
+
+        <div class="box31">
+
+            <div class="company-image">
+                <img src="images/pgb 2.png" alt="Prime Business Group">
+            </div>
+
+            <div class="box311">
+                <h2>Prime Business Group</h2>
+            </div>
+
+            <div class="box312">
+                <p>Business organisation supporting financial and administrative services.</p>
+                <p><strong>Areas:</strong> Accounting, finance, business management</p>
+                <a class="button" href="jobs.html">View Openings</a>
+            </div>
+
+        </div>
+
+        <!-- COMPANY 8 -->
+
+        <div class="box32">
+
+            <div class="company-image">
+                <img src="images/bright words 2.png" alt="BrightWords Media">
+            </div>
+
+            <div class="box321">
+                <h2>BrightWords Media</h2>
+            </div>
+
+            <div class="box322">
+                <p>Media company creating written content and communication materials.</p>
+                <p><strong>Areas:</strong> Content writing, editing, communication</p>
+                <a class="button" href="jobs.html">View Openings</a>
+            </div>
+
+        </div>
+
+        <!-- COMPANY 9 -->
+
+        <div class="box33">
+
+            <div class="company-image">
+                <img src="images/data bridge 2.png" alt="DataBridge Solutions">
+            </div>
+
+            <div class="box331">
+                <h2>DataBridge Solutions</h2>
+            </div>
+
+            <div class="box332">
+                <p>Technology company helping organisations understand and use their data.</p>
+                <p><strong>Areas:</strong> Data analysis, databases, technology</p>
+                <a class="button" href="jobs.html">View Openings</a>
+            </div>
+
+        </div>
+
+        <p class="clear"></p>
+
+    </div>
+
+    <div class="clear"></div>
+
+    <div class="box4">
+        <strong>CareerLink</strong>
+        <p>Find opportunities. Build your future. © 2026 CareerLink</p>
+    </div>
+
+</div>
+
+</body>
+</html>

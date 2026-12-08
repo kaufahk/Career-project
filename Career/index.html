@@ -1,0 +1,973 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerLink | Home</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f3f5f8;
+            color: #202b3c;
+        }
+
+        .box0 {
+            width: 100%;
+            min-height: 100vh;
+            background-color: white;
+            margin: auto;
+        }
+
+        /* First navigation bar */
+        .box1 {
+            width: 100%;
+            min-height: 35px;
+            background-color: #102844;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 8px 5%;
+        }
+
+        .top-nav {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .top-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 8px;
+        }
+
+        .top-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .top-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .top-nav input {
+            padding: 6px 9px;
+            border: 1px solid #dbe2ea;
+            border-radius: 4px;
+        }
+
+        /* Second navigation bar */
+        .box2 {
+            width: 100%;
+            min-height: 70px;
+            background-color: white;
+            color: #17365d;
+            border-bottom: 1px solid #dbe2ea;
+        }
+
+        .box2 table {
+            width: 95%;
+            margin: auto;
+        }
+
+        .box2 td {
+            padding: 15px 8px;
+            text-align: center;
+        }
+
+        .box2 a {
+            color: #17365d;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* Professional click-to-open navigation dropdown */
+        .nav-dropdown {
+            position: relative;
+            display: inline-block;
+            text-align: left;
+        }
+
+        .nav-dropdown summary {
+            list-style: none;
+            cursor: pointer;
+            color: #17365d;
+            font-weight: bold;
+            padding: 10px 12px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        .nav-dropdown summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .nav-dropdown summary::after {
+            content: " ▾";
+            font-size: 12px;
+            color: #61748c;
+        }
+
+        .nav-dropdown[open] summary {
+            background-color: #f3f5f8;
+        }
+
+        .nav-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            min-width: 170px;
+            padding: 6px;
+            background-color: white;
+            border: 1px solid #dbe2ea;
+            border-radius: 7px;
+            box-shadow: 0 8px 22px rgba(16, 40, 68, .14);
+            z-index: 1000;
+        }
+
+        .nav-dropdown-menu a {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 4px;
+            white-space: nowrap;
+            font-weight: normal;
+        }
+
+        .nav-dropdown-menu a:hover {
+            background-color: #f3f5f8;
+            transform: none;
+            text-decoration: none;
+        }
+
+        /* Navigation link movement */
+        .box1 a,
+        .box2 a {
+            display: inline-block;
+            transition: 0.3s ease;
+        }
+
+        .box1 a:hover,
+        .box2 a:hover {
+            transform: translateY(-4px);
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #17365d;
+            white-space: nowrap;
+        }
+
+        .brand span {
+            color: #1673f9;
+        }
+
+        .motto {
+            display: block;
+            margin-top: 3px;
+            font-size: 11px;
+            font-weight: normal;
+            color: #61748c;
+        }
+
+        .box3 {
+            width: 100%;
+            min-height: 500px;
+            background-color: #f3f5f8;
+            padding: 25px;
+        }
+
+        /* Carousel */
+        .carousel {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            background-color: #102844;
+        }
+
+        .carousel input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .slides {
+            position: relative;
+            min-height: 460px;
+        }
+
+        .slide {
+            display: none;
+            min-height: 460px;
+            width: 100%;
+            padding: 55px 8%;
+            background-size: cover;
+            background-position: center;
+            align-items: center;
+            position: relative;
+            animation: fadeEffect 0.8s ease-in-out;
+        }
+
+        /* Carousel fade effect */
+        @keyframes fadeEffect {
+            from {
+                opacity: 0.5;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        #slide1:checked ~ .slides .slide1,
+        #slide2:checked ~ .slides .slide2,
+        #slide3:checked ~ .slides .slide3,
+        #slide4:checked ~ .slides .slide4 {
+            display: flex;
+        }
+
+        .slide1 {
+            background-image:
+                linear-gradient(90deg, rgba(8, 28, 52, .91), rgba(8, 28, 52, .20)),
+                url("images/slide1.jpg");
+        }
+
+        .slide2 {
+            background-image:
+                linear-gradient(90deg, rgba(8, 28, 52, .91), rgba(8, 28, 52, .20)),
+                url("images/slide2.jpg");
+        }
+
+        .slide3 {
+            background-image:
+                linear-gradient(90deg, rgba(8, 28, 52, .91), rgba(8, 28, 52, .20)),
+                url("images/slide3.jpg");
+        }
+
+        .slide4 {
+            background-image:
+                linear-gradient(90deg, rgba(8, 28, 52, .91), rgba(8, 28, 52, .20)),
+                url("images/slide4.jpg");
+        }
+
+        .slide-content {
+            max-width: 650px;
+            color: white;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: rgba(229, 239, 251, .18);
+            color: white;
+            padding: 8px 13px;
+            border: 1px solid rgba(255, 255, 255, .25);
+            border-radius: 18px;
+            font-size: 13px;
+        }
+
+        .slide-content h1 {
+            font-size: clamp(30px, 4vw, 54px);
+            line-height: 1.12;
+            margin: 20px 0 15px;
+            color: white;
+        }
+
+        .slide-content h1 span {
+            color: #3c8dff;
+        }
+
+        .slide-content p {
+            max-width: 590px;
+            font-size: 18px;
+            line-height: 1.55;
+            color: #f0f5fc;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #1d67b1;
+            color: white;
+            padding: 11px 17px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 8px;
+        }
+
+        .button-light {
+            display: inline-block;
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 8px;
+        }
+
+        .arrow {
+            position: absolute;
+            top: 45%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: rgba(16, 40, 68, .75);
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .prev {
+            left: 18px;
+        }
+
+        .next {
+            right: 18px;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background-color: white;
+        }
+
+        .dots label {
+            width: 12px;
+            height: 12px;
+            display: block;
+            border-radius: 50%;
+            background-color: #b8c2cf;
+            cursor: pointer;
+        }
+
+        #slide1:checked ~ .dots label[for="slide1"],
+        #slide2:checked ~ .dots label[for="slide2"],
+        #slide3:checked ~ .dots label[for="slide3"],
+        #slide4:checked ~ .dots label[for="slide4"] {
+            background-color: #1d67b1;
+        }
+
+        /* Four information boxes */
+        .box31,
+        .box32,
+        .box33,
+        .box34 {
+            width: 23%;
+            min-height: 320px;
+            float: left;
+            margin: 25px 1% 0;
+            background-color: white;
+            border: 1px solid #e0e6ee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Hide old headings above the images */
+        .box311,
+        .box321,
+        .box331,
+        .box341 {
+            display: none;
+        }
+
+        /* Content inside each box */
+        .box312,
+        .box322,
+        .box332,
+        .box342 {
+            padding: 15px;
+            background-color: white;
+            text-align: center;
+            min-height: 300px;
+        }
+
+        /* Original images */
+        .image-space {
+            width: 100%;
+            height: 160px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border-radius: 5px;
+        }
+
+        .image-space img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Headings below images */
+        .box312 h2,
+        .box322 h2,
+        .box332 h2,
+        .box342 h2 {
+            font-size: 20px;
+            color: #17365d;
+            margin: 10px 0;
+        }
+
+        /* Descriptions */
+        .box312 p,
+        .box322 p,
+        .box332 p,
+        .box342 p {
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 10px 0;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        .box4 {
+            width: 100%;
+            min-height: 80px;
+            background-color: #102844;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Tablet screen */
+        @media (max-width: 800px) {
+            .box2 table,
+            .box2 tr,
+            .box2 td {
+                display: block;
+                width: 100%;
+            }
+
+            .box31,
+            .box32,
+            .box33,
+            .box34 {
+                width: 48%;
+                margin: 1%;
+            }
+        }
+
+        /* Mobile screen */
+        @media (max-width: 500px) {
+            .box3 {
+                padding: 12px;
+            }
+
+            .slide {
+                padding: 45px 12%;
+            }
+
+            .slide-content p {
+                font-size: 15px;
+            }
+
+            .box31,
+            .box32,
+            .box33,
+            .box34 {
+                width: 100%;
+                margin: 12px 0;
+            }
+        }
+    
+/* Mobile-friendly layout adjustments */
+@media screen and (max-width: 768px) {
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    img, video, iframe {
+        max-width: 100%;
+    }
+
+    .box0, .box1, .box2, .box3, .box4 {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .box1, .box2 {
+        float: none;
+        height: auto;
+        min-height: 0;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .box1 table, .box2 table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: auto;
+    }
+
+    .box1 table, .box2 table,
+    .box1 tbody, .box2 tbody,
+    .box1 tr, .box2 tr {
+        display: block;
+        width: 100%;
+    }
+
+    .box1 tr, .box2 tr {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .box1 td, .box2 td {
+        display: inline-block;
+        padding: 8px 6px;
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .box2 td {
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+
+    .box3 {
+        float: none;
+        min-height: 0;
+        padding: 15px;
+        overflow: hidden;
+    }
+
+    .box31, .box32, .box33 {
+        float: none;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        margin: 12px 0;
+    }
+
+    .box311, .box321, .box331,
+    .box312, .box322, .box332,
+    .content-box {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .content-box {
+        padding: 16px;
+    }
+
+    .box4 {
+        float: none;
+        padding: 18px 12px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    input, select, textarea, button {
+        max-width: 100%;
+    }
+
+    .form-row input, .form-row select, .form-row textarea {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .button, .button-light {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .top-nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .top-nav-links {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .nav-dropdown-menu {
+        max-width: calc(100vw - 30px);
+    }
+
+    .carousel, .slides, .slide {
+        max-width: 100%;
+    }
+
+    .slides, .slide {
+        min-height: 360px;
+    }
+
+    .slide {
+        padding: 35px 18px;
+        background-position: center;
+    }
+
+    .slide-content {
+        max-width: 100%;
+    }
+
+    .arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    table {
+        max-width: 100%;
+    }
+
+    .table, table.table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    body {
+        font-size: 14px;
+    }
+
+    .box3 {
+        padding: 10px;
+    }
+
+    .content-box, .box312, .box322, .box332 {
+        padding: 13px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .slides, .slide {
+        min-height: 320px;
+    }
+
+    .slide {
+        padding: 28px 14px;
+    }
+
+    h1 {
+        font-size: clamp(25px, 8vw, 36px);
+    }
+
+    h2 {
+        font-size: clamp(21px, 6vw, 28px);
+    }
+}
+
+</style>
+
+    <link href="bootstrap/css/bootstrap-responsive.css" rel="stylesheet" type="text/css" />
+    <link href="bootstrap/css/bootstrap.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+    <div class="box0">
+
+        <!-- First navigation bar -->
+        <div class="box1">
+            <div class="top-nav">
+                <div class="top-nav-links">
+                    <a href="jobs.html">Job Seekers</a>
+                    <a href="internships.html">Students</a>
+                    <a href="companies.html">Employers</a>
+                    <a href="dashboard.html">Dashboard</a>
+                    <a href="jobs.html">Opportunities</a>
+                </div>
+
+                <form action="">
+                    <input type="text" placeholder="Search">
+                </form>
+            </div>
+        </div>
+
+        <!-- Second navigation bar -->
+        <div class="box2">
+            <table>
+                <tr>
+                    <td>
+                        <a class="brand" href="index.html">
+                            ▣ Career<span>Link</span>
+                            <small class="motto">Connecting Talent to Opportunity</small>
+                        </a>
+                    </td>
+
+                    <td><a href="index.html">Home</a></td>
+                    <td>
+                        <details class="nav-dropdown">
+                            <summary>Explore</summary>
+                            <div class="nav-dropdown-menu">
+                                <a href="jobs.html">Jobs</a>
+                                <a href="companies.html">Companies</a>
+                            </div>
+                        </details>
+                    </td>
+                    <td><a href="internships.html">Internships</a></td>
+                    <td><a href="pricing.html">Plans</a></td>
+                    <td><a href="auth.html">Sign in</a></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="box3">
+
+            <!-- Home page carousel -->
+            <div class="carousel">
+
+                <input type="radio" name="homeSlides" id="slide1" checked>
+                <input type="radio" name="homeSlides" id="slide2">
+                <input type="radio" name="homeSlides" id="slide3">
+                <input type="radio" name="homeSlides" id="slide4">
+
+                <div class="slides">
+
+                    <!-- Slide 1 -->
+                    <section class="slide slide1">
+                        <div class="slide-content">
+                            <span class="tag">FEATURED OPPORTUNITY</span>
+
+                            <h1>Your Next Opportunity<br>Is <span>Just a Click Away</span></h1>
+
+                            <p>Discover the latest jobs and internships from top companies. Build your skills, gain experience and take the next step in your career journey.</p>
+
+                            <a class="button" href="jobs.html">Explore Jobs →</a>
+                            <a class="button-light" href="internships.html">Find Internships</a>
+                        </div>
+
+                        <label class="arrow prev" for="slide4" aria-label="Previous slide">‹</label>
+                        <label class="arrow next" for="slide2" aria-label="Next slide">›</label>
+                    </section>
+
+                    <!-- Slide 2 -->
+                    <section class="slide slide2">
+                        <div class="slide-content">
+                            <span class="tag">LEARN BY DOING</span>
+
+                            <h1>Start Small.<br><span>Dream Bigger.</span></h1>
+
+                            <p>Find internships that help you gain real-world experience, build confidence and develop career-ready skills.</p>
+
+                            <a class="button" href="internships.html">Find Internships →</a>
+                            <a class="button-light" href="jobs.html">Explore Jobs</a>
+                        </div>
+
+                        <label class="arrow prev" for="slide1" aria-label="Previous slide">‹</label>
+                        <label class="arrow next" for="slide3" aria-label="Next slide">›</label>
+                    </section>
+
+                    <!-- Slide 3 -->
+                    <section class="slide slide3">
+                        <div class="slide-content">
+                            <span class="tag">MEET GREAT EMPLOYERS</span>
+
+                            <h1>Find Your People.<br><span>Find Your Place.</span></h1>
+
+                            <p>Explore companies, learn about their work and discover teams that match your interests and goals.</p>
+
+                            <a class="button" href="companies.html">Explore Companies →</a>
+                            <a class="button-light" href="jobs.html">See Openings</a>
+                        </div>
+
+                        <label class="arrow prev" for="slide2" aria-label="Previous slide">‹</label>
+                        <label class="arrow next" for="slide4" aria-label="Next slide">›</label>
+                    </section>
+
+                    <!-- Slide 4 -->
+                    <section class="slide slide4">
+                        <div class="slide-content">
+                            <span class="tag">BUILD YOUR FUTURE</span>
+
+                            <h1>Your Talent.<br><span>Your Opportunity.</span></h1>
+
+                            <p>Take charge of your career journey with opportunities and resources designed to help you grow.</p>
+
+                            <a class="button" href="dashboard.html">Get Started →</a>
+                            <a class="button-light" href="pricing.html">View Plans</a>
+                        </div>
+
+                        <label class="arrow prev" for="slide3" aria-label="Previous slide">‹</label>
+                        <label class="arrow next" for="slide1" aria-label="Next slide">›</label>
+                    </section>
+
+                </div>
+
+                <!-- Carousel dots -->
+                <div class="dots">
+                    <label for="slide1" aria-label="Show slide 1"></label>
+                    <label for="slide2" aria-label="Show slide 2"></label>
+                    <label for="slide3" aria-label="Show slide 3"></label>
+                    <label for="slide4" aria-label="Show slide 4"></label>
+                </div>
+
+            </div>
+
+            <!-- Find a Job -->
+            <div class="box31">
+                <div class="box312">
+
+                    <div class="image-space">
+                        <img src="images/findjob.jpg" alt="Find a Job">
+                    </div>
+
+                    <h2>Find a Job</h2>
+
+                    <p>Browse roles across technology, business, design, and more.</p>
+
+                    <a class="button" href="jobs.html">Browse Jobs</a>
+
+                </div>
+            </div>
+
+            <!-- Start an Internship -->
+            <div class="box32">
+                <div class="box322">
+
+                    <div class="image-space">
+                        <img src="images/internship.jpg" alt="Internship">
+                    </div>
+
+                    <h2>Start an Internship</h2>
+
+                    <p>Build practical experience and develop career-ready skills.</p>
+
+                    <a class="button" href="internships.html">Browse Internships</a>
+
+                </div>
+            </div>
+
+            <!-- Discover Companies -->
+            <div class="box33">
+                <div class="box332">
+
+                    <div class="image-space">
+                        <img src="images/exploreCompanies.jpg" alt="Discover Companies">
+                    </div>
+
+                    <h2>Discover Companies</h2>
+
+                    <p>Learn about organisations and find teams where you can grow.</p>
+
+                    <a class="button" href="companies.html">Explore Companies</a>
+
+                </div>
+            </div>
+
+            <!-- Build Your Future -->
+            <div class="box34">
+                <div class="box342">
+
+                    <div class="image-space">
+                        <img src="images/build.jpg" alt="Build Your Future">
+                    </div>
+
+                    <h2>Build Your Future</h2>
+
+                    <p>Take the next step with resources to support your career journey.</p>
+
+                    <a class="button" href="dashboard.html">Get Started</a>
+
+                </div>
+            </div>
+
+            <div class="clear"></div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="box4">
+            <strong>▣ CareerLink</strong>
+            <p>Connecting Talent to Opportunity</p>
+            <p>© 2026 CareerLink</p>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap and jQuery -->
+    <script src="https://code.jquery.com/jquery-latest.min.js"></script>
+
+    <script>
+        window.jQuery || document.write('<script src="js/vendor/jquery-1.8.3.min.js"><\/script>')
+    </script>
+
+    <script>
+        $('#toggle').click(function () {
+            if ($('#blacktheme').length) {
+                $('#blacktheme').remove();
+                $('.navbar-fixed-top').removeClass('navbar-inverse');
+            }
+            else {
+                $('head').append('<link id="blacktheme" rel="stylesheet" href="css/darkbootstrap.css" />');
+                $('.navbar-fixed-top').addClass('navbar-inverse');
+            }
+        });
+    </script>
+
+    <script src="bootstrap/js/jquery-1.9.1.min.js"></script>
+    <script src="bootstrap/js/bootstrap.min.js"></script>
+
+    <!-- Automatic Carousel JavaScript -->
+    <script>
+        let currentSlide = 1;
+        let slideTimer;
+
+        function showSlide(slideNumber) {
+            currentSlide = slideNumber;
+
+            document.getElementById("slide" + currentSlide).checked = true;
+        }
+
+        function nextSlide() {
+            currentSlide++;
+
+            if (currentSlide > 4) {
+                currentSlide = 1;
+            }
+
+            showSlide(currentSlide);
+        }
+
+        function startCarousel() {
+            clearInterval(slideTimer);
+
+            slideTimer = setInterval(function () {
+                nextSlide();
+            }, 4000);
+        }
+
+        document.querySelectorAll('input[name="homeSlides"]').forEach(function (radio) {
+            radio.addEventListener("change", function () {
+                currentSlide = Number(this.id.replace("slide", ""));
+                startCarousel();
+            });
+        });
+
+        startCarousel();
+    </script>
+
+</body>
+</html>

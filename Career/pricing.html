@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerLink | Plans</title>
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f3f5f8;
+            color: #202b3c;
+        }
+
+        .box0 {
+            width: 100%;
+            min-height: 100vh;
+            background-color: white;
+            margin: auto;
+        }
+
+        .box1 {
+            width: 100%;
+            min-height: 35px;
+            background-color: #102844;
+            color: white;
+            float: left;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box1 table {
+            width: 90%;
+        }
+
+        .box1 td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        .box2 {
+            width: 100%;
+            min-height: 70px;
+            background-color: white;
+            color: #17365d;
+            float: left;
+            border-bottom: 1px solid #dbe2ea;
+        }
+
+        .box2 table {
+            width: 95%;
+            margin: auto;
+        }
+
+        .box2 td {
+            padding: 15px 8px;
+            text-align: center;
+        }
+
+        .box2 a,
+        .box1 a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+       }
+
+     /* Navigation hover movement */
+     .box1 a,
+     .box2 a {
+    display: inline-block;
+    transition: 0.3s ease;
+      }
+
+     .box1 a:hover,
+     .box2 a:hover {
+    transform: translateY(-4px);
+      }
+        .box2 a {
+            color: #17365d;
+            font-weight: bold;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #17365d;
+        }
+
+        .box3 {
+            width: 100%;
+            min-height: 500px;
+            background-color: #f3f5f8;
+            float: left;
+            padding: 25px;
+        }
+
+        /* PRICING CARDS */
+
+        .box31,
+        .box32,
+        .box33 {
+            width: 31.5%;
+            min-height: 300px;
+            float: left;
+            margin: 0 0.9%;
+            background-color: white;
+            border: 1px solid #e0e6ee;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .box31:hover,
+        .box32:hover,
+        .box33:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .box311,
+        .box321,
+        .box331 {
+            width: 100%;
+            min-height: 80px;
+            padding: 18px;
+            color: white;
+        }
+
+        /* FREE PLAN - BLUE */
+
+        .box311 {
+            background: linear-gradient(135deg, #3498db, #1d67b1);
+        }
+
+        /* CAREER PLUS - PURPLE */
+
+        .box321 {
+            background: linear-gradient(135deg, #8e44ad, #5e3370);
+        }
+
+        /* CAREER PRO - GOLD */
+
+        .box331 {
+            background: linear-gradient(135deg, #e6a23c, #b9770e);
+        }
+
+        .box312,
+        .box322,
+        .box332 {
+            padding: 18px;
+            background-color: white;
+            min-height: 200px;
+            color: #202b3c;
+        }
+
+        .box311 .tag,
+        .box321 .tag,
+        .box331 .tag {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .box312 li,
+        .box322 li,
+        .box332 li {
+            margin-bottom: 10px;
+        }
+
+        .box4 {
+            width: 100%;
+            min-height: 80px;
+            background-color: #102844;
+            color: white;
+            float: left;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #1d67b1;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        .button-light {
+            display: inline-block;
+            background-color: white;
+            color: #17365d;
+            border: 1px solid #17365d;
+            padding: 9px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #e5effb;
+            color: #1d67b1;
+            padding: 4px 9px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .form-row {
+            margin-bottom: 14px;
+        }
+
+        .form-row label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-row input,
+        .form-row select,
+        .form-row textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+        }
+
+        .content-box {
+            width: 100%;
+            background-color: white;
+            border: 1px solid #e0e6ee;
+            border-radius: 8px;
+            padding: 22px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        @media screen and (max-width: 750px) {
+            .box31,
+            .box32,
+            .box33 {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .box3 {
+                padding: 15px;
+            }
+
+            .box2 td {
+                padding: 8px 4px;
+            }
+
+            .box1 table,
+            .box2 table {
+                width: 100%;
+            }
+        }
+
+    
+/* Mobile-friendly layout adjustments */
+@media screen and (max-width: 768px) {
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    img, video, iframe {
+        max-width: 100%;
+    }
+
+    .box0, .box1, .box2, .box3, .box4 {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .box1, .box2 {
+        float: none;
+        height: auto;
+        min-height: 0;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .box1 table, .box2 table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: auto;
+    }
+
+    .box1 table, .box2 table,
+    .box1 tbody, .box2 tbody,
+    .box1 tr, .box2 tr {
+        display: block;
+        width: 100%;
+    }
+
+    .box1 tr, .box2 tr {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .box1 td, .box2 td {
+        display: inline-block;
+        padding: 8px 6px;
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .box2 td {
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+
+    .box3 {
+        float: none;
+        min-height: 0;
+        padding: 15px;
+        overflow: hidden;
+    }
+
+    .box31, .box32, .box33 {
+        float: none;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        margin: 12px 0;
+    }
+
+    .box311, .box321, .box331,
+    .box312, .box322, .box332,
+    .content-box {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .content-box {
+        padding: 16px;
+    }
+
+    .box4 {
+        float: none;
+        padding: 18px 12px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    input, select, textarea, button {
+        max-width: 100%;
+    }
+
+    .form-row input, .form-row select, .form-row textarea {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .button, .button-light {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .top-nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .top-nav-links {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .nav-dropdown-menu {
+        max-width: calc(100vw - 30px);
+    }
+
+    .carousel, .slides, .slide {
+        max-width: 100%;
+    }
+
+    .slides, .slide {
+        min-height: 360px;
+    }
+
+    .slide {
+        padding: 35px 18px;
+        background-position: center;
+    }
+
+    .slide-content {
+        max-width: 100%;
+    }
+
+    .arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    table {
+        max-width: 100%;
+    }
+
+    .table, table.table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    body {
+        font-size: 14px;
+    }
+
+    .box3 {
+        padding: 10px;
+    }
+
+    .content-box, .box312, .box322, .box332 {
+        padding: 13px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .slides, .slide {
+        min-height: 320px;
+    }
+
+    .slide {
+        padding: 28px 14px;
+    }
+
+    h1 {
+        font-size: clamp(25px, 8vw, 36px);
+    }
+
+    h2 {
+        font-size: clamp(21px, 6vw, 28px);
+    }
+}
+
+</style>
+</head>
+
+<body>
+<div class="box0">
+
+    <div class="box1">
+        <table>
+            <tr>
+                <td><a href="jobs.html">Job Seekers</a></td>
+                <td><a href="internships.html">Students</a></td>
+                <td><a href="companies.html">Employers</a></td>
+                <td><a href="dashboard.html">Dashboard</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="box2">
+        <table>
+            <tr>
+                <td><a class="brand" href="index.html">CareerLink</a></td>
+                <td><a href="index.html">Home</a></td>
+                <td><a href="jobs.html">Jobs</a></td>
+                <td><a href="internships.html">Internships</a></td>
+                <td><a href="companies.html">Companies</a></td>
+                <td><a href="pricing.html">Plans</a></td>
+                <td><a href="auth.html">Sign in</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="box3">
+
+        <div class="content-box">
+            <h1>Plans for your career search</h1>
+            <p>Start free and explore optional features as your needs grow.</p>
+        </div>
+
+        <!-- FREE PLAN -->
+
+        <div class="box31">
+            <div class="box311">
+                <span class="tag">GET STARTED</span>
+                <h2>Free</h2>
+                <h1>UGX 0</h1>
+            </div>
+
+            <div class="box312">
+                <p>For exploring opportunities.</p>
+                <ul>
+                    <li>Browse job listings</li>
+                    <li>Explore internships</li>
+                    <li>View company profiles</li>
+                    <li>Basic career resources</li>
+                </ul>
+                <a class="button" href="jobs.html">Explore for Free</a>
+            </div>
+        </div>
+
+        <!-- CAREER PLUS PLAN -->
+
+        <div class="box32">
+            <div class="box321">
+                <span class="tag">SAMPLE PLAN</span>
+                <h2>Career Plus</h2>
+                <h1>UGX 100,000</h1>
+                <p>per month</p>
+            </div>
+
+            <div class="box322">
+                <p>Illustrative price only.</p>
+                <ul>
+                    <li>Everything in Free</li>
+                    <li>Opportunity tracking concept</li>
+                    <li>Application organisation tools</li>
+                    <li>Career planning resources</li>
+                </ul>
+                <a class="button" href="auth.html">Choose Plus</a>
+            </div>
+        </div>
+
+        <!-- CAREER PRO PLAN -->
+
+        <div class="box33">
+            <div class="box331">
+                <span class="tag">FOCUSED SEARCH</span>
+                <h2>Career Pro</h2>
+                <h1>UGX 150,000</h1>
+                <p>per month</p>
+            </div>
+
+            <div class="box332">
+                <p>Illustrative price only.</p>
+                <ul>
+                    <li>Everything in Plus</li>
+                    <li>Additional planning resources</li>
+                    <li>Profile review checklist</li>
+                    <li>Expanded demo features</li>
+                </ul>
+                <a class="button" href="auth.html">Explore Pro</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="clear"></div>
+
+    <div class="box4">
+        <strong>CareerLink</strong>
+        <p>Find opportunities. Build your future. © 2026 CareerLink</p>
+    </div>
+
+</div>
+</body>
+</html>

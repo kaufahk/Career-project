@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerLink | Dashboard</title>
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f3f5f8;
+            color: #202b3c;
+        }
+
+        .box0 {
+            width: 100%;
+            min-height: 100vh;
+            background-color: white;
+            margin: auto;
+        }
+
+        .box1 {
+            width: 100%;
+            min-height: 35px;
+            background-color: #102844;
+            color: white;
+            float: left;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box1 table {
+            width: 90%;
+        }
+
+        .box1 td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        .box2 {
+            width: 100%;
+            min-height: 70px;
+            background-color: white;
+            color: #17365d;
+            float: left;
+            border-bottom: 1px solid #dbe2ea;
+        }
+
+        .box2 table {
+            width: 95%;
+            margin: auto;
+        }
+
+        .box2 td {
+            padding: 15px 8px;
+            text-align: center;
+        }
+
+        .box2 a,
+        .box1 a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+       }
+
+     /* Navigation hover movement */
+     .box1 a,
+     .box2 a {
+    display: inline-block;
+    transition: 0.3s ease;
+      }
+
+     .box1 a:hover,
+     .box2 a:hover {
+    transform: translateY(-4px);
+      }
+
+        .box2 a {
+            color: #17365d;
+            font-weight: bold;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #17365d;
+        }
+
+        .box3 {
+            width: 100%;
+            min-height: 500px;
+            background-color: #f3f5f8;
+            float: left;
+            padding: 25px;
+        }
+
+        .box31,
+        .box32,
+        .box33 {
+            width: 31.5%;
+            min-height: 300px;
+            float: left;
+            margin: 0 0.9%;
+            background-color: white;
+            border: 1px solid #e0e6ee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Applications sent - Professional Blue */
+        .box31 {
+            background-color: #eff6ff;
+            border: 1px solid #93c5fd;
+            border-top: 5px solid #2563eb;
+        }
+
+        .box311 {
+            width: 100%;
+            min-height: 80px;
+            padding: 18px;
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .box312 {
+            padding: 18px;
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            min-height: 200px;
+        }
+
+        /* Saved opportunities - Elegant Purple */
+        .box32 {
+            background-color: #f5f3ff;
+            border: 1px solid #c4b5fd;
+            border-top: 5px solid #7c3aed;
+        }
+
+        .box321 {
+            width: 100%;
+            min-height: 80px;
+            padding: 18px;
+            background-color: #ede9fe;
+            color: #5b21b6;
+        }
+
+        .box322 {
+            padding: 18px;
+            background-color: #f5f3ff;
+            color: #4c1d95;
+            min-height: 200px;
+        }
+
+        /* Profile status - Emerald Green */
+        .box33 {
+            background-color: #ecfdf5;
+            border: 1px solid #86efac;
+            border-top: 5px solid #059669;
+        }
+
+        .box331 {
+            width: 100%;
+            min-height: 80px;
+            padding: 18px;
+            background-color: #d1fae5;
+            color: #047857;
+        }
+
+        .box332 {
+            padding: 18px;
+            background-color: #ecfdf5;
+            color: #065f46;
+            min-height: 200px;
+        }
+
+        .box4 {
+            width: 100%;
+            min-height: 80px;
+            background-color: #102844;
+            color: white;
+            float: left;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #1d67b1;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        .button-light {
+            display: inline-block;
+            background-color: white;
+            color: #17365d;
+            border: 1px solid #17365d;
+            padding: 9px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #e5effb;
+            color: #1d67b1;
+            padding: 4px 9px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .form-row {
+            margin-bottom: 14px;
+        }
+
+        .form-row label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-row input,
+        .form-row select,
+        .form-row textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+        }
+
+        .content-box {
+            width: 100%;
+            background-color: white;
+            border: 1px solid #e0e6ee;
+            border-radius: 8px;
+            padding: 22px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        @media screen and (max-width: 750px) {
+            .box31,
+            .box32,
+            .box33 {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .box3 {
+                padding: 15px;
+            }
+
+            .box2 td {
+                padding: 8px 4px;
+            }
+
+            .box1 table,
+            .box2 table {
+                width: 100%;
+            }
+        }
+
+    
+/* Mobile-friendly layout adjustments */
+@media screen and (max-width: 768px) {
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    img, video, iframe {
+        max-width: 100%;
+    }
+
+    .box0, .box1, .box2, .box3, .box4 {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .box1, .box2 {
+        float: none;
+        height: auto;
+        min-height: 0;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .box1 table, .box2 table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: auto;
+    }
+
+    .box1 table, .box2 table,
+    .box1 tbody, .box2 tbody,
+    .box1 tr, .box2 tr {
+        display: block;
+        width: 100%;
+    }
+
+    .box1 tr, .box2 tr {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .box1 td, .box2 td {
+        display: inline-block;
+        padding: 8px 6px;
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .box2 td {
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+
+    .box3 {
+        float: none;
+        min-height: 0;
+        padding: 15px;
+        overflow: hidden;
+    }
+
+    .box31, .box32, .box33 {
+        float: none;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        margin: 12px 0;
+    }
+
+    .box311, .box321, .box331,
+    .box312, .box322, .box332,
+    .content-box {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .content-box {
+        padding: 16px;
+    }
+
+    .box4 {
+        float: none;
+        padding: 18px 12px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    input, select, textarea, button {
+        max-width: 100%;
+    }
+
+    .form-row input, .form-row select, .form-row textarea {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .button, .button-light {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .top-nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .top-nav-links {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .nav-dropdown-menu {
+        max-width: calc(100vw - 30px);
+    }
+
+    .carousel, .slides, .slide {
+        max-width: 100%;
+    }
+
+    .slides, .slide {
+        min-height: 360px;
+    }
+
+    .slide {
+        padding: 35px 18px;
+        background-position: center;
+    }
+
+    .slide-content {
+        max-width: 100%;
+    }
+
+    .arrow {
+        width: 34px;
+        height: 34px;
+    }
+
+    table {
+        max-width: 100%;
+    }
+
+    .table, table.table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    body {
+        font-size: 14px;
+    }
+
+    .box3 {
+        padding: 10px;
+    }
+
+    .content-box, .box312, .box322, .box332 {
+        padding: 13px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .slides, .slide {
+        min-height: 320px;
+    }
+
+    .slide {
+        padding: 28px 14px;
+    }
+
+    h1 {
+        font-size: clamp(25px, 8vw, 36px);
+    }
+
+    h2 {
+        font-size: clamp(21px, 6vw, 28px);
+    }
+}
+
+</style>
+</head>
+<body>
+<div class="box0">
+    <div class="box1">
+        <table>
+            <tr>
+                <td><a href="jobs.html">Job Seekers</a></td>
+                <td><a href="internships.html">Students</a></td>
+                <td><a href="companies.html">Employers</a></td>
+                <td><a href="dashboard.html">Dashboard</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="box2">
+        <table>
+            <tr>
+                <td><a class="brand" href="index.html">CareerLink</a></td>
+                <td><a href="index.html">Home</a></td>
+                <td><a href="jobs.html">Jobs</a></td>
+                <td><a href="internships.html">Internships</a></td>
+                <td><a href="companies.html">Companies</a></td>
+                <td><a href="pricing.html">Plans</a></td>
+                <td><a href="auth.html">Sign in</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="box3">
+
+        <div class="content-box">
+            <h1>Applicant dashboard</h1>
+            <p>Keep your career search organised and discover new opportunities.</p>
+            <a class="button" href="jobs.html">Find Opportunities</a>
+        </div>
+
+        <div class="box31">
+            <div class="box311">
+                <h2>Applications sent</h2>
+            </div>
+            <div class="box312">
+                <h1>0</h1>
+                <p>No applications recorded.</p>
+            </div>
+        </div>
+
+        <div class="box32">
+            <div class="box321">
+                <h2>Saved opportunities</h2>
+            </div>
+            <div class="box322">
+                <h1>0</h1>
+                <p>Keep track of roles you want to revisit.</p>
+            </div>
+        </div>
+
+        <div class="box33">
+            <div class="box331">
+                <h2>Profile status</h2>
+            </div>
+            <div class="box332">
+                <h1>—</h1>
+                <p>Add education, skills, and experience.</p>
+            </div>
+        </div>
+
+        <div class="content-box clear">
+            <h2>Recommended next steps</h2>
+            <ul>
+                <li>Review current job listings.</li>
+                <li>Explore internships.</li>
+                <li>Prepare a CV and portfolio.</li>
+                <li>Check your application details before submitting.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="clear"></div>
+
+    <div class="box4">
+        <strong>CareerLink</strong>
+        <p>Find opportunities. Build your future. © 2026 CareerLink</p>
+    </div>
+</div>
+</body>
+</html>
